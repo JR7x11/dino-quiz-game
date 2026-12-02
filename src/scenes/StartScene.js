@@ -39,6 +39,35 @@ export default class StartScene extends Phaser.Scene {
 
     if (this.save.name) this.showWelcome();
     else this.showNameEntry();
+    this.showStudioFooter();
+  }
+
+  // An ordinary HTML footer outside the Phaser canvas, visible only on Start.
+  showStudioFooter() {
+    document.getElementById('dino-studio-footer')?.remove();
+    const footer = document.createElement('footer');
+    footer.id = 'dino-studio-footer';
+    footer.style.cssText = 'display:table;max-width:calc(100% - 16px);box-sizing:border-box;margin:8px auto 12px;padding:7px 12px;background:#15243b;border-radius:6px;text-align:center;font: bold 13px Arial,sans-serif;line-height:1.5;';
+    const credit = document.createElement('span');
+    credit.textContent = 'Infinite M0b Studios';
+    credit.style.color = '#ff69b4';
+    const divider = document.createElement('span');
+    divider.textContent = ' | ';
+    divider.setAttribute('aria-hidden', 'true');
+    divider.style.cssText = 'color:#ffff33;white-space:pre;';
+    const coffee = document.createElement('a');
+    coffee.textContent = 'Buy Me a Coffee';
+    coffee.href = 'https://buymeacoffee.com/jay_mzerob';
+    coffee.target = '_blank';
+    coffee.rel = 'noopener noreferrer';
+    coffee.style.cssText = 'color:#00c8ff;text-decoration:underline;white-space:nowrap;';
+    footer.append(credit, divider, coffee);
+    document.getElementById('game').after(footer);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && divider.animate) {
+      divider.animate([{opacity:1},{opacity:0.25}], {duration:1000,iterations:Infinity,direction:'alternate',easing:'steps(1,end)'});
+    }
+    this.events.once('shutdown', () => footer.remove());
+    this.events.once('destroy', () => footer.remove());
   }
 
   drawBackground() {
